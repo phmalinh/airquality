@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>空氣品質報告</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-content">
+      <h1>空氣品質指數表板</h1>
+      <p>依據 CSV, API 檔案中的 AQI 資料呈現統計、圖表、報告與結論。</p>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <aside class="sidebar">
+      <section class="section controls-section">
+        <h2>篩選條件</h2>
+        <div class="controls-grid">
+          <div class="control-item">
+            <label for="countyFilter">縣市篩選</label>
+            <select id="countyFilter">
+              <option value="">全部</option>
+            </select>
+          </div>
+          <div class="control-item">
+            <label for="statusFilter">狀態篩選</label>
+            <select id="statusFilter">
+              <option value="">全部</option>
+            </select>
+          </div>
+          <div class="control-item">
+            <label for="pollutantFilter">主要污染物篩選</label>
+            <select id="pollutantFilter">
+              <option value="">全部</option>
+            </select>
+          </div>
+          <div class="control-item">
+            <label for="searchInput">搜尋</label>
+            <input id="searchInput" type="search" placeholder="搜尋測站、AQI、狀態..." />
+          </div>
+          <div class="control-item">
+            <label for="csvUpload">上傳 CSV 檔案</label>
+            <input id="csvUpload" type="file" accept=".csv" />
+          </div>
+          <div class="control-buttons">
+            <button id="fetchApiBtn" class="button-primary">取得 API 資料</button>
+            <button id="downloadCsvBtn" class="button-primary">匯出 CSV</button>
+          </div>
+          <div id="apiStatus" class="api-status">尚未連線 API。</div>
+        </div>
+      </section>
+    </aside>
+
+    <div class="main-content">
+      <article class="card chart-card">
+        <h3>目前為止的每小時 AQI</h3>
+        <div id="hourlyAqiSummary" class="chart-summary"></div>
+        <canvas id="hourlyAqiChart"></canvas>
+      </article>
+      <section class="section summary-section">
+        <h2>總覽資訊</h2>
+        <div class="summary-grid" id="summaryGrid"></div>
+      </section>
+
+      <section class="section charts-section">
+        <h2>圖表</h2>
+        <div class="chart-grid">
+          <!-- <article class="card chart-card">
+            <h3>目前為止的每小時 AQI</h3>
+            <div id="hourlyAqiSummary" class="chart-summary"></div>
+            <canvas id="hourlyAqiChart"></canvas>
+          </article> -->
+          <article class="card chart-card">
+            <h3>AQI 最高的 10 個測站</h3>
+            <canvas id="aqiChart"></canvas>
+          </article>
+          <article class="card chart-card">
+            <h3>各縣市平均 AQI</h3>
+            <canvas id="countyChart"></canvas>
+          </article>
+          <article class="card chart-card">
+            <h3>空氣品質狀態分布</h3>
+            <canvas id="statusChart"></canvas>
+          </article>
+          <article class="card chart-card">
+            <h3>主要污染物類型</h3>
+            <canvas id="pollutantChart"></canvas>
+          </article>
+          <!-- <article class="card chart-card">
+            <h3>兩縣市 AQI 比較</h3>
+            <div class="compare-controls">
+              <select id="compareCountyA"></select>
+              <select id="compareCountyB"></select>
+              <button id="compareBtn" class="button-primary">比較</button>
+            </div>
+            <div id="compareSummary" class="compare-summary"></div>
+            <canvas id="compareChart"></canvas>
+          </article> -->
+        </div>
+      </section>
+
+      <section class="section report-section">
+        <h2>詳細報告</h2>
+        <div class="report-panels">
+          <article class="report-card" id="reportBest">
+            <h3>空氣最好的測站</h3>
+            <p id="bestStation"></p>
+          </article>
+          <article class="report-card" id="reportWorst">
+            <h3>污染最高的測站</h3>
+            <p id="worstStation"></p>
+          </article>
+          <article class="report-card" id="reportHighestPM25">
+            <h3>PM2.5 最高</h3>
+            <p id="highestPM25"></p>
+          </article>
+          <article class="report-card" id="reportNote">
+            <h3>重點說明</h3>
+            <p id="notes"></p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section data-section">
+        <h2>資料表</h2>
+        <div class="table-wrapper">
+          <table id="dataTable">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="pagination-controls" id="paginationControls"></div>
+      </section>
+
+      <section class="section conclusion-section">
+        <h2>結論</h2>
+        <div class="conclusion-card">
+          <p id="conclusionText"></p>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
